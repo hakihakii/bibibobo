@@ -10,7 +10,7 @@ One sawtooth wave, two band-pass filters, one blip per character. No recordings,
 [![Zero dependencies](https://img.shields.io/badge/dependencies-0-7CF5C6?style=flat-square&labelColor=16244A)](package.json)
 [![GitHub Stars](https://img.shields.io/github/stars/hakihakii/bibibobo?style=flat-square&color=FF4D5E&labelColor=16244A)](https://github.com/hakihakii/bibibobo/stargazers)
 
-[Live demo](https://hakihakii.github.io/bibibobo/) · [Quick start](#quick-start) · [API](#api) · [How it works](#how-it-works) · [FAQ](#faq) · [中文](README.md)
+[Live demo](https://hakihakii.github.io/bibibobo/) · [Quick start](#quick-start) · [API](#api) · [AI tools](#use-it-from-ai-tools) · [How it works](#how-it-works) · [FAQ](#faq) · [中文](README.md)
 
 </div>
 
@@ -26,6 +26,7 @@ Maintained by [hakihakii](https://www.hakihakii.com/about) ([Lumoswitch](https:/
 - **Punctuation sets the mood**: `?` bends up, `!` raises the pitch, `…` lowers and falls.
 - **Two built-in voices, or make your own**: Fish (high) and Lumo (low); scale, formants and speed are all tweakable.
 - **Runs anywhere**: browser, Node, command line; exports standard 16-bit WAV.
+- **Works with AI tools**: ships an MCP server and a Claude Code plugin, so your agent can generate sounds and wire them into your project.
 
 ## What it's for
 
@@ -106,6 +107,48 @@ synth('I am a new character!', {voice: {scale: [60, 63, 65, 67, 70], formant: 1.
 | `step` / `maxDur` / `hold` | Character spacing, max blip length, blip length as a fraction of spacing |
 | `gain` | Volume |
 
+## Use it from AI tools
+
+bibibobo ships a zero-dependency [MCP](https://modelcontextprotocol.io/) server (`mcp.mjs`) and a skill (`skills/bibibobo/SKILL.md`). Once installed, just ask your agent:
+
+> Generate a bibibobo WAV for each of these three lines into `assets/voice/`, using the lumo voice for the NPC.
+>
+> Add typewriter talking blips to the dialogue box on my web page.
+
+### Claude Code
+
+```text
+/plugin marketplace add hakihakii/bibibobo
+/plugin install bibibobo@hakihakii
+```
+
+The plugin installs both the MCP server and the skill. Node is required.
+
+### Codex, Cursor and other MCP clients
+
+`git clone` this repo, then register `mcp.mjs` as a stdio server (use your absolute path):
+
+```bash
+codex mcp add bibibobo -- node /absolute/path/to/bibibobo/mcp.mjs
+```
+
+```json
+{
+  "mcpServers": {
+    "bibibobo": {"command": "node", "args": ["/absolute/path/to/bibibobo/mcp.mjs"]}
+  }
+}
+```
+
+### Tools
+
+| Tool | Description |
+|---|---|
+| `bibibobo_speak` | One line to one WAV. Arguments: `text`, `voice`, `step`, `gap`, `custom` (custom voice), `output` (file path) |
+| `bibibobo_speak_lines` | Many lines to one WAV each, saved as `01-name.wav`, `02-name.wav` … in `dir`; each line can use its own voice |
+
+Without an output path, files go to the system temp directory and the agent reports where.
+
 ## How it works
 
 1. **A sawtooth wave.** The plainest electronic tone.
@@ -139,6 +182,9 @@ Yes, MIT licensed. Keep the license notice in the code; crediting your videos or
 **Does it support English or Japanese?**
 Chinese characters are one blip each; each run of letters or digits is one blip (`hello world` is two). Japanese kana and Korean are currently skipped.
 
+**Can an AI agent generate them for me?**
+Yes. Install the Claude Code plugin, or register `mcp.mjs` in Codex, Cursor or any MCP client. See [Use it from AI tools](#use-it-from-ai-tools).
+
 **Can I use it in Unity or Godot?**
 Export WAV files from the web version or CLI, or port `bibibobo.js`: it is just an oscillator, two filters and a hash.
 
@@ -156,6 +202,7 @@ Issues and pull requests are welcome: new voices, new mouth shapes, bug fixes, o
 - Core logic lives in `bibibobo.js`; please keep it dependency-free.
 - After editing `bibibobo.js`, run `node build.mjs` to sync it into `index.html`.
 - Listen before submitting: `node cli.mjs "Testing?" test.wav`.
+- If you change the MCP tools or the skill, update both `README.md` and `README.en.md`.
 
 ## License
 

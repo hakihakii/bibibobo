@@ -10,7 +10,7 @@
 [![零依赖](https://img.shields.io/badge/dependencies-0-7CF5C6?style=flat-square&labelColor=16244A)](package.json)
 [![GitHub Stars](https://img.shields.io/github/stars/hakihakii/bibibobo?style=flat-square&color=FF4D5E&labelColor=16244A)](https://github.com/hakihakii/bibibobo/stargazers)
 
-[在线试玩](https://hakihakii.github.io/bibibobo/) · [快速上手](#快速上手) · [API](#api) · [原理](#它是怎么做的) · [常见问题](#常见问题) · [English](README.en.md)
+[在线试玩](https://hakihakii.github.io/bibibobo/) · [快速上手](#快速上手) · [API](#api) · [AI 工具](#在-ai-工具里用) · [原理](#它是怎么做的) · [常见问题](#常见问题) · [English](README.en.md)
 
 </div>
 
@@ -26,6 +26,7 @@
 - **标点管语气**：问号尾音上扬，感叹号整句升高，省略号压低下滑。
 - **两种现成声线，也能自己捏**：大肥鱼（高）、路墨（低），音阶、共振峰、语速都能改。
 - **到处能跑**：网页、Node、命令行；导出标准 16 位 WAV。
+- **AI 工具能直接用**：自带 MCP 服务器和 Claude Code 插件，让 AI 帮你生成音效、接进项目。
 
 ## 能拿来做什么
 
@@ -109,6 +110,48 @@ synth('我是新角色！', {voice: {scale: [60, 63, 65, 67, 70], formant: 1.1, 
 | `step` / `maxDur` / `hold` | 字间隔、单字最长时长、单字占间隔的比例 |
 | `gain` | 音量 |
 
+## 在 AI 工具里用
+
+bibibobo 自带一个零依赖的 [MCP](https://modelcontextprotocol.io/) 服务器（`mcp.mjs`）和一个技能（`skills/bibibobo/SKILL.md`）。装上以后，可以直接对 AI 说：
+
+> 用哔哔啵啵给这三句台词各生成一个 WAV，放到 `assets/voice/`，NPC 用路墨的声线。
+>
+> 给我网页里的对话框加上逐字出现的说话音效。
+
+### Claude Code
+
+```text
+/plugin marketplace add hakihakii/bibibobo
+/plugin install bibibobo@hakihakii
+```
+
+插件会同时装上 MCP 服务器和技能，需要本机有 Node。
+
+### Codex、Cursor 等其他支持 MCP 的工具
+
+先 `git clone` 本仓库，再把 `mcp.mjs` 配成 stdio 服务器（路径换成你的绝对路径）：
+
+```bash
+codex mcp add bibibobo -- node /绝对路径/bibibobo/mcp.mjs
+```
+
+```json
+{
+  "mcpServers": {
+    "bibibobo": {"command": "node", "args": ["/绝对路径/bibibobo/mcp.mjs"]}
+  }
+}
+```
+
+### 提供的工具
+
+| 工具 | 说明 |
+|---|---|
+| `bibibobo_speak` | 一句台词生成一个 WAV。参数：`text`、`voice`、`step`、`gap`、`custom`（自定义声线）、`output`（保存路径） |
+| `bibibobo_speak_lines` | 一批台词各生成一个 WAV，按 `01-名字.wav`、`02-名字.wav` 保存到 `dir`，每句可以用不同声线 |
+
+不传保存路径时，文件写到系统临时目录，AI 会在回复里告诉你路径。
+
 ## 它是怎么做的
 
 1. **一条锯齿波。** 最普通的电子音。
@@ -151,6 +194,9 @@ MIT 协议，可以商用，拿去做视频、做桌宠、做游戏都行，不�
 **怎么调成别的声线？**
 传 `voice` 对象覆盖参数：`scale` 是音阶（MIDI 音高），`formant` 越大越尖，`chirp` 是字头小滑音，`step` 是语速。想加口型，往 `VOWELS` 里加一对频率。
 
+**能让 AI 直接帮我生成吗？**
+可以。在 Claude Code 里装插件，或者在 Codex、Cursor 等工具里配上 `mcp.mjs`，见 [在 AI 工具里用](#在-ai-工具里用)。
+
 **能在 Unity、Godot 之类的引擎里用吗？**
 可以先用网页版或命令行导出 WAV 当素材；也可以照着 `bibibobo.js` 移植，核心只是一个振荡器、两个滤波器和一个哈希函数。
 
@@ -174,6 +220,7 @@ MIT 协议，可以商用，拿去做视频、做桌宠、做游戏都行，不�
 - 核心逻辑都在 `bibibobo.js`，请保持零依赖、注释用中文。
 - 改了 `bibibobo.js` 之后运行 `node build.mjs`，把代码同步进 `index.html`。
 - 提交前用 `node cli.mjs "测试一下？" test.wav` 听一听。
+- 改了 MCP 工具或技能，记得同步更新 `README.md` 和 `README.en.md` 里的说明。
 
 ## 协议
 

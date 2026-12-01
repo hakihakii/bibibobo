@@ -1,0 +1,11 @@
+name: 建议 / Feature request
+description: 新声线、新口型、新语言或新功能
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: 想要什么 / What would you like
+      description: 想用它做什么，现在哪里不够用。新声线可以附上音阶或参考音频的链接。
+    validations:
+      required: true

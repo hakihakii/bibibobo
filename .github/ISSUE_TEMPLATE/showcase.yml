@@ -1,0 +1,16 @@
+name: 作品分享 / Show and tell
+description: 用哔哔啵啵做了视频、游戏或桌宠？贴出来给大家看看
+labels: [showcase]
+body:
+  - type: input
+    id: link
+    attributes:
+      label: 作品链接 / Link
+      placeholder: B 站、抖音、itch.io、GitHub……
+    validations:
+      required: true
+  - type: textarea
+    id: about
+    attributes:
+      label: 简单介绍 / About
+      description: 用在了哪里、怎么用的，愿意的话说说调了哪些参数。

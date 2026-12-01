@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: 在线试玩 / Live demo
+    url: https://hakihakii.github.io/bibibobo/
+    about: 先在网页版里试试，确认问题能不能复现。
+  - name: 路墨小剧场（B 站）
+    url: https://space.bilibili.com/3707062397700195
+    about: 大肥鱼和路墨的说话声出自这里。

@@ -1,0 +1,14 @@
+{
+  "name": "bibibobo",
+  "displayName": "哔哔啵啵 bibibobo",
+  "version": "1.1.0",
+  "description": "Generate cute gibberish character talking sounds (哔哔啵啵) as WAV, or add them to games, videos and chat UIs. Zero dependencies, offline.",
+  "author": {"name": "hakihakii (Lumoswitch)", "url": "https://www.hakihakii.com/about"},
+  "homepage": "https://hakihakii.github.io/bibibobo/",
+  "repository": "https://github.com/hakihakii/bibibobo",
+  "license": "MIT",
+  "keywords": ["sound-effects", "voice", "gibberish", "animalese", "text-blip", "game-audio", "mcp"],
+  "mcpServers": {
+    "bibibobo": {"command": "node", "args": ["${CLAUDE_PLUGIN_ROOT}/mcp.mjs"]}
+  }
+}

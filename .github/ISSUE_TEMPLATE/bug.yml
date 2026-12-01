@@ -1,0 +1,24 @@
+name: 问题反馈 / Bug report
+description: 声音不对、播放失败、命令行或 MCP 报错
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: 发生了什么 / What happened
+      description: 你输入了什么台词、选了什么声线，听到或看到了什么。
+      placeholder: 输入「今天吃白饭？」，点「说！」之后没有声音……
+    validations:
+      required: true
+  - type: dropdown
+    id: where
+    attributes:
+      label: 在哪里用 / Where
+      options: [网页版 Web, 命令行 CLI, 代码里 In code, MCP / AI 工具, 其他 Other]
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: 环境 / Environment
+      placeholder: 例如 iPhone Safari 18、Chrome 140、Node 22、Claude Code 2.1

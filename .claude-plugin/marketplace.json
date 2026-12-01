@@ -1,0 +1,12 @@
+{
+  "name": "hakihakii",
+  "description": "哈基科技（路墨 Lumoswitch）的开源小工具",
+  "owner": {"name": "hakihakii (Lumoswitch)", "url": "https://www.hakihakii.com/about"},
+  "plugins": [
+    {
+      "name": "bibibobo",
+      "source": "./",
+      "description": "把一句话变成「哔哔啵啵」的小人说话声：生成 WAV，或接进游戏、视频和聊天界面。"
+    }
+  ]
+}
