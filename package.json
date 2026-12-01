@@ -1,11 +1,16 @@
 {
   "name": "bibibobo",
   "version": "1.0.0",
-  "description": "把一句话变成「哔哔啵啵」的小人说话声：一条锯齿波、两个滤波器，一个字一声。",
+  "description": "把一句话变成「哔哔啵啵」的小人说话声：一条锯齿波、两个滤波器，一个字一声。Gibberish character voice / talking blip sound synthesizer, zero dependencies.",
+  "keywords": ["sound-effects", "voice", "gibberish", "animalese", "talking-sound", "text-blip", "game-audio", "synthesizer", "web-audio", "wav", "哔哔啵啵", "说话音效"],
+  "homepage": "https://hakihakii.github.io/bibibobo/",
+  "repository": {"type": "git", "url": "git+https://github.com/hakihakii/bibibobo.git"},
+  "bugs": "https://github.com/hakihakii/bibibobo/issues",
+  "author": "hakihakii (Lumoswitch) (https://www.hakihakii.com/about)",
   "type": "module",
   "main": "bibibobo.js",
   "exports": "./bibibobo.js",
   "bin": {"bibibobo": "cli.mjs"},
-  "files": ["bibibobo.js", "cli.mjs", "index.html", "build.mjs"],
+  "files": ["bibibobo.js", "cli.mjs", "index.html", "build.mjs", "README.en.md"],
   "license": "MIT"
 }
