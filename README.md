@@ -3,7 +3,8 @@
 <a href="https://hakihakii.github.io/bibibobo/"><img src="assets/banner.svg" alt="哔哔啵啵 bibibobo：把一句话变成小人说话声" width="820"></a>
 
 **把一句话变成小人说话的「哔哔啵啵」声。**<br>
-一条锯齿波、两个滤波器，一个字一声。没有录音，没有 AI 配音，零依赖，浏览器和 Node 都能用。
+一条锯齿波、两个滤波器，一个字一声。没有录音，没有 AI 配音，零依赖，浏览器和 Node 都能用。<br>
+**独立游戏 / 视觉小说的对话框音效 · 动画和短视频配音 · 表情包 · 桌宠 · 打字机效果**，像动森、Undertale 里角色说话那样，免费可商用。
 
 [![在线试玩](https://img.shields.io/badge/demo-%E5%9C%A8%E7%BA%BF%E8%AF%95%E7%8E%A9-FFD84D?style=flat-square&labelColor=16244A)](https://hakihakii.github.io/bibibobo/)
 [![MIT](https://img.shields.io/badge/license-MIT-7CF5C6?style=flat-square&labelColor=16244A)](LICENSE)

@@ -3,7 +3,8 @@
 <a href="https://hakihakii.github.io/bibibobo/"><img src="assets/banner.svg" alt="bibibobo: turn a sentence into a cute character voice" width="820"></a>
 
 **Turn any sentence into a cute "bee-bee-boo-boo" character voice.**<br>
-One sawtooth wave, two band-pass filters, one blip per character. No recordings, no AI voice, zero dependencies. Works in the browser and in Node.
+One sawtooth wave, two band-pass filters, one blip per character. No recordings, no AI voice, zero dependencies. Works in the browser and in Node.<br>
+**Dialogue blips for indie games and visual novels · voices for animation and short videos · stickers · desktop pets · typewriter effects**, like the talking sounds in Animal Crossing or Undertale. Free for commercial use.
 
 [![Live demo](https://img.shields.io/badge/demo-try%20it%20online-FFD84D?style=flat-square&labelColor=16244A)](https://hakihakii.github.io/bibibobo/)
 [![MIT](https://img.shields.io/badge/license-MIT-7CF5C6?style=flat-square&labelColor=16244A)](LICENSE)
